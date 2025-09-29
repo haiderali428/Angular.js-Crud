@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="bookApp">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Management System</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body ng-controller="BookController as vm">
+
+  <div class="container">
+    <h1>📚 Book Management System</h1>
+
+    <form ng-submit="vm.editIndex === null ? vm.addBook() : vm.updateBook()">
+      <input type="text" ng-model="vm.bookForm.name" placeholder="Book Name" required />
+      <input type="text" ng-model="vm.bookForm.author" placeholder="Author Name" required />
+      <input type="number" ng-model="vm.bookForm.price" placeholder="Price" required />
+      <button type="submit">{{ vm.editIndex === null ? 'Add Book' : 'Update Book' }}</button>
+      <button type="button" ng-if="vm.editIndex !== null" ng-click="vm.cancelEdit()">Cancel</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Price ($)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="book in vm.books">
+          <td>{{$index + 1}}</td>
+          <td>{{book.name}}</td>
+          <td>{{book.author}}</td>
+          <td>{{book.price}}</td>
+          <td>
+            <button ng-click="vm.editBook($index)">Edit</button>
+            <button ng-click="vm.deleteBook(book.id)">Delete</button>
+          </td>
+        </tr>
+        <tr ng-if="vm.books.length === 0">
+          <td colspan="5" style="text-align:center;">No books available.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
